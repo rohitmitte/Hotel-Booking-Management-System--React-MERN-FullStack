@@ -1,13 +1,13 @@
 services:
   frontend:
-    image: 546517268801.dkr.ecr.ap-south-2.amazonaws.com/hotel-booking:frontend-${IMAGE_TAG:-v2}
+    image: ${ECR_REPO:-YOUR_ECR_REPOSITORY}:frontend-${IMAGE_TAG:-v2}
     container_name: hotel-frontend
     ports:
       - "80:80"
     restart: unless-stopped
 
   backend:
-    image: 546517268801.dkr.ecr.ap-south-2.amazonaws.com/hotel-booking:backend-${IMAGE_TAG:-v2}
+    image: ${ECR_REPO:-YOUR_ECR_REPOSITORY}:backend-${IMAGE_TAG:-v2}
     container_name: hotel-backend
     ports:
       - "5001:5001"
@@ -16,6 +16,6 @@ services:
     environment:
       NODE_ENV: production
       PORT: 5001
-      FRONTEND_URL: http://18.61.80.207
-      BACKEND_URL: http://18.61.80.207:5001
+      FRONTEND_URL: ${FRONTEND_URL}
+      BACKEND_URL: ${BACKEND_URL}
     restart: unless-stopped

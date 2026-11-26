@@ -1,0 +1,7 @@
+region                = "ap-south-2"
+ami_id                = "ami-REPLACE_WITH_VALID_AMI"
+instance_type          = "m7i-flex.large"
+subnet_id             = "subnet-REPLACE_ME"
+security_group_ids     = ["sg-REPLACE_ME"]
+iam_instance_profile   = "REPLACE_ME"
+key_name              = "REPLACE_ME"

@@ -2,13 +2,13 @@ pipeline {
     agent any
 
     environment {
-        AWS_REGION = 'ap-south-2'
-        ECR_REPO = '546517268801.dkr.ecr.ap-south-2.amazonaws.com/hotel-booking'
-        VITE_API_BASE_URL = 'http://16.113.20.120:5001'
-        APP_DIR = '/home/ubuntu/hotel-booking-devops/Hotel-Booking-Management-System--React-MERN-FullStack'
-        KUBECONFIG = '/var/lib/jenkins/.kube/config'
-        MINIKUBE_HOME = '/home/ubuntu/.minikube'
-        DOCKER_CONFIG = '/var/lib/jenkins/.docker'
+        AWS_REGION = 'REPLACE_WITH_AWS_REGION'
+        ECR_REPO = 'REPLACE_WITH_ECR_REPOSITORY_URI'
+        VITE_API_BASE_URL = 'REPLACE_WITH_BACKEND_URL'
+        APP_DIR = 'REPLACE_WITH_APP_DIRECTORY'
+        KUBECONFIG = 'REPLACE_WITH_KUBECONFIG_PATH'
+        MINIKUBE_HOME = 'REPLACE_WITH_MINIKUBE_HOME'
+        DOCKER_CONFIG = 'REPLACE_WITH_DOCKER_CONFIG_PATH'
     }
 
     stages {
@@ -66,10 +66,8 @@ pipeline {
         stage('Deploy Backend to Kubernetes') {
             steps {
                 sh '''
-                    echo "Loading backend image into Minikube"
                     minikube image load $ECR_REPO:backend-$BUILD_NUMBER
 
-                    echo "Updating Kubernetes backend"
                     kubectl set image deployment/hotel-backend \
                     backend=$ECR_REPO:backend-$BUILD_NUMBER
 
@@ -77,13 +75,12 @@ pipeline {
                 '''
             }
         }
-                 stage('Deploy Frontend to Kubernetes') {
+
+        stage('Deploy Frontend to Kubernetes') {
             steps {
                 sh '''
-                    echo "Loading frontend image into Minikube"
                     minikube image load $ECR_REPO:frontend-$BUILD_NUMBER
 
-                    echo "Updating Kubernetes frontend"
                     kubectl set image deployment/hotel-frontend \
                     frontend=$ECR_REPO:frontend-$BUILD_NUMBER
 

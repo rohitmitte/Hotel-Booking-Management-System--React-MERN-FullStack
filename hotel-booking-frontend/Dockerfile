@@ -27,3 +27,5 @@ EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
 
+
+COPY hotel-booking-frontend/nginx.conf /etc/nginx/conf.d/default.conf
