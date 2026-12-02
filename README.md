@@ -1,123 +1,180 @@
+
 # Hotel Booking Application — DevOps Project
 
-A MERN hotel booking application integrated with a DevOps workflow covering Docker, Docker Compose, Jenkins CI/CD, AWS ECR, Terraform, Kubernetes, Prometheus and Grafana.
+A MERN stack hotel booking application integrated with an end-to-end DevOps workflow using Docker, Docker Compose, Jenkins, AWS, Terraform, Kubernetes, Prometheus and Grafana.
+
+## Project Overview
+
+This project demonstrates application containerization, CI/CD automation, cloud deployment, infrastructure as code, container orchestration and monitoring.
 
 ## Architecture
 
-- **Application:** React frontend and Node.js/Express backend
-- **Containerization:** Docker and Docker Compose
-- **CI/CD:** Jenkins pipeline
-- **Container registry:** Amazon ECR
-- **Infrastructure as Code:** Terraform
-- **Orchestration:** Kubernetes (Minikube for practice)
-- **Monitoring:** Prometheus and Grafana
+```mermaid
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[Jenkins CI/CD Pipeline]
+    C --> D[Build Frontend and Backend Docker Images]
+    D --> E[Amazon ECR]
+    E --> F[Docker Compose Deployment on EC2]
+    E --> G[Kubernetes Deployment on Minikube]
+    F --> H[Application Health Check]
+    G --> I[Prometheus]
+    I --> J[Grafana]
+    K[Terraform] --> L[AWS Infrastructure]
+```
 
 ## DevOps Workflow
 
-1. Code is maintained in GitHub.
+1. Application source code is maintained in GitHub.
 2. Jenkins checks out the repository.
-3. Jenkins builds Docker images for the frontend and backend.
-4. Docker images are tagged with the Jenkins build number.
+3. Jenkins builds separate frontend and backend Docker images.
+4. Docker images are tagged using Jenkins build numbers.
 5. Images are pushed to Amazon ECR.
-6. Docker Compose is used for application deployment.
-7. Kubernetes deployments are updated as part of the pipeline.
-8. Prometheus and Grafana are used for monitoring.
+6. Docker Compose deploys the application containers on EC2.
+7. Application health is verified through the backend health-check endpoint.
+8. Kubernetes deployments are updated with the latest Docker images.
+9. Kubernetes rollout status is verified.
+10. Prometheus and Grafana are used for monitoring.
+
+## Project Highlights
+
+- Containerized the MERN application using separate frontend and backend Dockerfiles.
+- Implemented multi-container deployment using Docker Compose.
+- Created an automated Jenkins CI/CD pipeline.
+- Integrated Jenkins with GitHub and Amazon ECR.
+- Automated Docker image building, tagging and pushing.
+- Deployed application containers on AWS EC2.
+- Implemented application health checks to verify backend and database connectivity.
+- Deployed frontend and backend workloads using Kubernetes Deployments and Services.
+- Used Terraform templates for AWS infrastructure provisioning.
+- Configured Prometheus and Grafana for monitoring.
+- Practised Kubernetes deployment management and rollout verification using Minikube.
 
 ## Project Structure
 
 ```text
 .
 ├── hotel-booking-frontend/   # React frontend and Docker configuration
-├── hotel-booking-backend/   # Node.js backend and Docker configuration
-├── shared/                  # Shared application code
-├── e2e-tests/               # End-to-end tests
-├── data/                    # Application data and images
+├── hotel-booking-backend/    # Node.js backend and Docker configuration
+├── shared/                   # Shared application code
+├── e2e-tests/                # End-to-end tests
+├── data/                     # Application data and images
 ├── terraform/                # Terraform configuration templates
-├── k8s/                     # Kubernetes deployment templates
+├── k8s/                      # Kubernetes deployment templates
 ├── Jenkinsfile               # CI/CD pipeline template
 ├── docker-compose.yml        # Docker Compose deployment template
-└── README.md                 # DevOps project overview
-
-
-flowchart TD
-    A[Developer] --> B[GitHub Repository]
-    B --> C[Jenkins CI/CD Pipeline]
-    C --> D[Build Frontend and Backend Docker Images]
-    D --> E[Amazon ECR]
-
-    E --> F[Docker Compose Deployment]
-    E --> G[Kubernetes Deployment - Minikube]
-
-    H[Terraform] --> I[AWS Infrastructure]
-
-    G --> J[Prometheus]
-    J --> K[Grafana]
-
-    F --> L[Application Health Check]
-    G --> L
-
+├── README.md                 # DevOps project documentation
+└── README-Application.md     # Original application documentation
 
 ## Technologies
 
 | Technology | Purpose |
 |---|---|
-| Git & GitHub | Source code management |
+| React | Frontend application |
+| Node.js and Express | Backend application |
+| MongoDB | Application database |
+| Git and GitHub | Source code management |
+| Linux | Server administration |
 | Docker | Containerization |
 | Docker Compose | Multi-container deployment |
 | Jenkins | CI/CD automation |
+| AWS EC2 | Cloud compute |
 | AWS ECR | Docker image registry |
+| IAM | AWS access management |
 | Terraform | Infrastructure as Code |
 | Kubernetes | Container orchestration |
+| Minikube | Local Kubernetes environment |
 | Prometheus | Metrics monitoring |
 | Grafana | Monitoring dashboards |
-| Linux | Server administration |
 
-## Docker
+## Docker and Docker Compose
 
-The application uses separate Docker images for the frontend and backend.
+- Separate Docker images for frontend and backend.
+- Docker Compose manages application containers and configuration.
+- Nginx serves the frontend and handles API reverse proxying.
+- Environment variables are used for application configuration.
 
-Docker Compose is used to manage application containers and configuration.
+## Jenkins CI/CD Pipeline
 
-## CI/CD
+The Jenkins pipeline includes the following stages:
 
-The Jenkins pipeline template contains stages for:
+- Source code checkout from GitHub.
+- Build frontend and backend Docker images.
+- Authenticate with Amazon ECR.
+- Push Docker images to Amazon ECR.
+- Deploy application using Docker Compose.
+- Verify application health using an API endpoint.
+- Update Kubernetes backend deployment.
+- Update Kubernetes frontend deployment.
+- Verify Kubernetes rollout status.
 
-- Checkout
-- Build Docker images
-- Push images to Amazon ECR
-- Deployment using Docker Compose
-- Health check
-- Kubernetes deployment updates
+### Pipeline Verification
 
-The Jenkinsfile is a sanitized template and requires environment-specific configuration before execution.
+The Jenkins pipeline was successfully executed in Build #11.
 
-## Infrastructure as Code
+Verified results included:
 
-Terraform configuration templates are included for AWS infrastructure components such as:
+- Frontend and backend Docker images built successfully.
+- Images pushed successfully to Amazon ECR.
+- Docker Compose containers recreated and started.
+- Backend health check returned a healthy status with database connectivity.
+- Kubernetes backend and frontend deployments rolled out successfully.
 
-- EC2
-- Networking
-- ECR
-- Terraform state bucket bootstrap
+**Note:** The committed Jenkinsfile is a sanitized portfolio template. Environment-specific values and paths must be configured before execution. Build #11 was executed using an earlier configured version of the pipeline.
 
-The Terraform files are sanitized portfolio templates and require environment-specific inputs and review before use.
+## AWS and Terraform
+
+AWS services used in the project:
+
+- Amazon EC2
+- Amazon Elastic Container Registry (ECR)
+- AWS IAM
+- VPC and networking components
+
+Terraform configuration templates are included for:
+
+- AWS networking resources.
+- EC2 infrastructure.
+- ECR repository.
+- Terraform state bucket bootstrap configuration.
+
+The Terraform files are sanitized portfolio templates and require environment-specific inputs and review before execution.
 
 ## Kubernetes
 
-Kubernetes manifests are included for frontend and backend Deployments and Services.
+Kubernetes is used to manage frontend and backend application deployments.
 
-The manifests use placeholder image references and must be configured for the target environment before deployment.
+Implemented:
+
+- Kubernetes Deployments.
+- Kubernetes Services.
+- Container image updates.
+- Deployment rollout verification.
+- Minikube-based Kubernetes practice.
+
+The committed Kubernetes manifests use placeholder image references and must be configured for the target environment before deployment.
 
 ## Monitoring
 
-Prometheus and Grafana were used as part of the project's monitoring practice.
+Prometheus and Grafana were configured as part of the monitoring setup.
 
-## Disclaimer
+Monitoring activities included:
 
-This repository is maintained as a learning and portfolio project. Configuration files containing environment-specific values have been sanitized or replaced with placeholders.
-
-Do not execute infrastructure or deployment templates without reviewing and configuring them for your own environment.
+- Prometheus target health verification.
+- PromQL queries.
+- CPU usage monitoring.
+- Filesystem usage monitoring.
+- Alertmanager verification.
+- Grafana monitoring and visualization.
 
 ## Application Documentation
 
-The original application README is preserved in `README-Application.md`.
+The original MERN application documentation is preserved in [README-Application.md](README-Application.md).
+
+## Disclaimer
+
+This repository is maintained as a learning and portfolio project.
+
+Configuration files containing environment-specific values have been sanitized or replaced with placeholders.
+
+Review and configure all infrastructure and deployment templates before using them in another environment.
