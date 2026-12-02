@@ -39,6 +39,24 @@ A MERN hotel booking application integrated with a DevOps workflow covering Dock
 └── README.md                 # DevOps project overview
 
 
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[Jenkins CI/CD Pipeline]
+    C --> D[Build Frontend and Backend Docker Images]
+    D --> E[Amazon ECR]
+
+    E --> F[Docker Compose Deployment]
+    E --> G[Kubernetes Deployment - Minikube]
+
+    H[Terraform] --> I[AWS Infrastructure]
+
+    G --> J[Prometheus]
+    J --> K[Grafana]
+
+    F --> L[Application Health Check]
+    G --> L
+
+
 ## Technologies
 
 | Technology | Purpose |
